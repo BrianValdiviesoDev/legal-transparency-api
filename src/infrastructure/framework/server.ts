@@ -2,6 +2,11 @@ import express, { Express, Request, Response } from "express";
 import { ErrorHandler } from "./middlewares/errorHandler";
 import { JwtMiddleware } from "./middlewares/auth";
 import { registerHttpLogger } from "./middlewares/httpLogger";
+import { createInitiativesRouter } from "./initiatives/initiatives.router";
+import { MongoConnection } from "../out/mongo/mongoConnection";
+import { InitiativeMongoAdapter } from "../out/mongo/initiatives/InitiativeMongoAdapter";
+import { CongressInitiativesRepository } from "../out/congress/CongressInitiativesRepository";
+import { InitiativesController } from "../in/api/initiatives/InitiativesController";
 
 const app = async (): Promise<Express> => {
     const app = express();
@@ -17,6 +22,14 @@ const app = async (): Promise<Express> => {
         };
         res.status(200).send(healthCheck);
     });
+
+    await MongoConnection.connect(process.env.MONGO_URI || "mongodb://localhost:27017/legal-transparency");
+
+    const initiativeRepo = new InitiativeMongoAdapter();
+    const congressRepo = new CongressInitiativesRepository();
+    const initiativesCtrl = new InitiativesController(congressRepo, initiativeRepo);
+
+    app.use("/api/initiatives", createInitiativesRouter(initiativesCtrl));
 
     app.use(JwtMiddleware.verifyJWT);
 

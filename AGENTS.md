@@ -31,6 +31,7 @@ requisitos funcionales/no funcionales).
 | Auth / SSO          | Keycloak — realm `BrianValdiviesoProjects`, client `legislative-transparency`, rol `editor` |
 | LLM                 | API de Claude — Haiku (etiquetado), Sonnet (simplificación) |
 | Extracción de PDF   | `pdftotext -layout` (poppler-utils), `pdf-parse` como alternativa |
+| Scraping / navegador | Playwright — estándar para cualquier interacción con congreso.es que requiera sesión de navegador real (cookies, fingerprint anti-bot) o vaya más allá de una simple descarga JSON |
 | Testing             | Jest + ts-jest + Supertest                            |
 | Logging             | Winston + Morgan (`httpLogger`)                       |
 | Frontend            | React (fuera del alcance de este backend)             |
@@ -93,8 +94,8 @@ src/
 │   │   ├── votings/
 │   │   ├── legislatures/
 │   │   └── parliamentary-groups/
+│   ├── out/congress/            # repositorio Playwright contra congreso.es
 │   ├── external/
-│   │   ├── congress-api/      # cliente del Open Data del Congreso (FR-01 a FR-05)
 │   │   └── claude-api/        # cliente de la API de Claude (FR-09 a FR-11)
 │   └── framework/
 │       ├── initiatives/, deputies/, votings/, ...   # {slice}.router.ts
@@ -382,8 +383,8 @@ legal-transparency-api/
     ├── infrastructure/
     │   ├── in/api/                       # Controladores HTTP (puerto de entrada), por slice
     │   ├── out/mongo/                    # Adaptadores MongoDB (puerto de salida), por slice
+    │   ├── out/congress/                 # Repositorio Playwright contra congreso.es
     │   ├── external/
-    │   │   ├── congress-api/             # cliente del Open Data del Congreso
     │   │   └── claude-api/               # cliente de la API de Claude
     │   └── framework/                    # Capa HTTP (Express)
     │       ├── middlewares/ (auth.ts, auth.role.ts, errorHandler.ts, httpLogger.ts)

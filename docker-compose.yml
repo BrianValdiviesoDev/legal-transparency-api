@@ -9,8 +9,29 @@ services:
             - "${PORT:-3010}:${PORT:-3010}"
         env_file:
             - .env
+        environment:
+            MONGO_URI: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/legal-transparency?authSource=admin
+        depends_on:
+            - mongo
         networks:
             - legal-transparency
+
+    mongo:
+        image: mongo:7
+        container_name: legal-transparency-mongo
+        restart: unless-stopped
+        ports:
+            - "27017:27017"
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+            MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+        volumes:
+            - mongo-data:/data/db
+        networks:
+            - legal-transparency
+
+volumes:
+    mongo-data:
 
 networks:
     legal-transparency:
