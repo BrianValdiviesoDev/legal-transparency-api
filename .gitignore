@@ -1,0 +1,13 @@
+node_modules
+dist
+.vscode
+.env
+lab/
+html-report/
+coverage/
+data
+.vercel
+public/
+.claude
+.continue
+.aider*
