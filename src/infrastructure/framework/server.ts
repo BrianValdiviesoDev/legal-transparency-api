@@ -23,7 +23,11 @@ const app = async (): Promise<Express> => {
         res.status(200).send(healthCheck);
     });
 
-    await MongoConnection.connect(process.env.MONGO_URI || "mongodb://localhost:27017/legal-transparency");
+    if (!process.env.MONGO_URI) {
+        throw new Error("MONGO_URI environment variable is not set.");
+    }
+
+    await MongoConnection.connect(process.env.MONGO_URI);
 
     const initiativeRepo = new InitiativeMongoAdapter();
     const congressRepo = new CongressInitiativesRepository();

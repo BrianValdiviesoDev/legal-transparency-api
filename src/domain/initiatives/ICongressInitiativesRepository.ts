@@ -14,5 +14,8 @@ export interface CongressInitiativesSearchPage {
 }
 
 export interface ICongressInitiativesRepository {
-    search(filters: CongressInitiativesSearchFilters, page: number): Promise<CongressInitiativesSearchPage>;
+    search(
+        filters: CongressInitiativesSearchFilters,
+        page: number
+    ): Promise<CongressInitiativesSearchPage>;
 }

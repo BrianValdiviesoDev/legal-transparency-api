@@ -1,5 +1,5 @@
 import { Initiative } from "./Initiative";
 
 export interface IInitiativeRepository {
-    saveMany(initiatives: Initiative[]): Promise<void>;
+    save(initiative: Initiative): Promise<void>;
 }
