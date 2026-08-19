@@ -3,8 +3,7 @@ import { Initiative } from "../../domain/initiatives/Initiative";
 import { IInitiativeRepository } from "../../domain/initiatives/IInitiativeRepository";
 import { ICongressInitiativesRepository } from "../../domain/initiatives/ICongressInitiativesRepository";
 import { IngestInitiativesByDateRangeDto } from "./InitiativesDto";
-import { InitiativesMapper } from "./InitiativesMapper";
-import { logger } from "@infrastructure/framework/winston";
+import { logger } from "../../infrastructure/framework/winston";
 
 export class IngestInitiativesByDateRangeUseCase {
     constructor(

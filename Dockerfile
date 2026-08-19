@@ -20,6 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf 
 
 COPY package*.json ./
 RUN npm install --omit=dev
+RUN npx playwright install --with-deps chromium
 
 COPY --from=builder /app/dist ./dist
 
