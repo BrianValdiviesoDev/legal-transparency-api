@@ -17,7 +17,10 @@ export class CongressInitiativesRepository implements ICongressInitiativesReposi
     private context: BrowserContext | undefined;
     private page: Page | undefined;
 
-    async search(filters: CongressInitiativesSearchFilters, page: number): Promise<CongressInitiativesSearchPage> {
+    async search(
+        filters: CongressInitiativesSearchFilters,
+        page: number
+    ): Promise<CongressInitiativesSearchPage> {
         const browserPage = await this.getSessionPage();
 
         const raw = await browserPage.evaluate(
@@ -35,13 +38,16 @@ export class CongressInitiativesRepository implements ICongressInitiativesReposi
                 if (!response.ok) {
                     throw new Error(`Congress search request failed: ${response.status}`);
                 }
-                return (await response.json()) as RawCongressSearchResponse;
+                const json = await response.json();
+                return json as RawCongressSearchResponse;
             },
             { url: SEARCH_RESOURCE_URL, formEntries: this.buildFormEntries(filters, page) }
         );
 
         const totalFound = CongressInitiativesMapper.parseTotalFound(raw);
-        const items = CongressInitiativesMapper.toSortedRawItems(raw).map(CongressInitiativesMapper.toDomain);
+        const items = CongressInitiativesMapper.toSortedRawItems(raw).map(
+            CongressInitiativesMapper.toDomain
+        );
 
         logger.info(`Congress search page ${page}: ${items.length} items (${totalFound} total)`);
 
@@ -71,7 +77,10 @@ export class CongressInitiativesRepository implements ICongressInitiativesReposi
         return this.page;
     }
 
-    private buildFormEntries(filters: CongressInitiativesSearchFilters, page: number): Record<string, string> {
+    private buildFormEntries(
+        filters: CongressInitiativesSearchFilters,
+        page: number
+    ): Record<string, string> {
         return {
             _iniciativas_legislatura: filters.legislature,
             _iniciativas_titulo: "",

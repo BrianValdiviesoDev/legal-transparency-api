@@ -31,18 +31,20 @@ export class CongressInitiativesMapper {
     }
 
     static toDomain(raw: RawCongressInitiativeSearchItem): Initiative {
-        return new Initiative({
-            fileNumber: raw.id_iniciativa,
-            legislature: raw.legislatura,
-            title: raw.titulo,
-            type: raw.tipo,
-            author: raw.autor,
-            submissionDate: raw.fecha_presentado ? CongressInitiativesMapper.parseSpanishDate(raw.fecha_presentado) : undefined,
-            qualificationDate: raw.fecha_calificado
-                ? CongressInitiativesMapper.parseSpanishDate(raw.fecha_calificado)
+        return new Initiative(
+            raw.id_iniciativa,
+            raw.legislatura,
+            CongressInitiativesMapper.buildDetailUrl(raw.legislatura, raw.id_iniciativa),
+            raw.titulo,
+            raw.tipo,
+            raw.autor,
+            raw.fecha_presentado
+                ? CongressInitiativesMapper.parseSpanishDate(raw.fecha_presentado)
                 : undefined,
-            detailUrl: CongressInitiativesMapper.buildDetailUrl(raw.legislatura, raw.id_iniciativa),
-        });
+            raw.fecha_calificado
+                ? CongressInitiativesMapper.parseSpanishDate(raw.fecha_calificado)
+                : undefined
+        );
     }
 
     static buildDetailUrl(legislature: string, idIniciativa: string): string {
