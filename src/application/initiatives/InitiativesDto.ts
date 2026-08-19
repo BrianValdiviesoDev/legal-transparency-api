@@ -1,7 +1,7 @@
 export interface IngestInitiativesByDateRangeDto {
     from: Date;
     to: Date;
-    legislature?: string;
+    legislature: string;
 }
 
 export interface InitiativeResponseDto {
@@ -13,12 +13,4 @@ export interface InitiativeResponseDto {
     submissionDate?: string;
     qualificationDate?: string;
     detailUrl: string;
-}
-
-export interface IngestInitiativesByDateRangeResponseDto {
-    from: string;
-    to: string;
-    totalFound: number;
-    saved: number;
-    initiatives: InitiativeResponseDto[];
 }
