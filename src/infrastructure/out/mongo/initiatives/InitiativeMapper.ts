@@ -46,15 +46,15 @@ export class InitiativeMapper {
     }
 
     static toDomain(doc: InitiativeModel): Initiative {
-        return new Initiative({
-            fileNumber: doc.fileNumber,
-            legislature: doc.legislature,
-            title: doc.title,
-            type: doc.type,
-            author: doc.author,
-            submissionDate: doc.submissionDate,
-            qualificationDate: doc.qualificationDate,
-            detailUrl: doc.detailUrl,
-        });
+        return new Initiative(
+            doc.fileNumber,
+            doc.legislature,
+            doc.detailUrl,
+            doc.title,
+            doc.type,
+            doc.author,
+            doc.submissionDate,
+            doc.qualificationDate
+        );
     }
 }

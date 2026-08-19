@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { NextFunction, Request, Response, Router } from "express";
 import { IngestInitiativesByDateRangeDto } from "../../../application/initiatives/InitiativesDto";
 import { ValidationError } from "../../../shared/errors/errorFactory";
 import { InitiativesController } from "../../in/api/initiatives/InitiativesController";
@@ -6,11 +6,18 @@ import { InitiativesController } from "../../in/api/initiatives/InitiativesContr
 export function createInitiativesRouter(ctrl: InitiativesController): Router {
     const router = Router();
 
-    router.post("/ingest", async (req, res, next) => {
+    router.post("/ingest", async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const { from, to, legislature } = req.body as { from?: string; to?: string; legislature?: string };
+            const { from, to, legislature } = req.body as {
+                from?: string;
+                to?: string;
+                legislature?: string;
+            };
             if (!from || !to) {
                 throw new ValidationError("`from` and `to` are required (format: YYYY-MM-DD)");
+            }
+            if (!legislature) {
+                throw new ValidationError("`legislature` is required");
             }
 
             const dto: IngestInitiativesByDateRangeDto = {
@@ -18,7 +25,8 @@ export function createInitiativesRouter(ctrl: InitiativesController): Router {
                 to: new Date(to),
                 legislature,
             };
-            res.status(200).json(await ctrl.ingestByDateRange(dto));
+            const response = await ctrl.ingestByDateRange(dto);
+            res.status(200).json(response);
         } catch (err) {
             next(err);
         }

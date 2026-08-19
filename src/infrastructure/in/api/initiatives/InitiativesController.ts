@@ -1,16 +1,22 @@
 import { IngestInitiativesByDateRangeUseCase } from "../../../../application/initiatives/IngestInitiativesByDateRangeUseCase";
-import { IngestInitiativesByDateRangeDto, IngestInitiativesByDateRangeResponseDto } from "../../../../application/initiatives/InitiativesDto";
+import { IngestInitiativesByDateRangeDto } from "../../../../application/initiatives/InitiativesDto";
 import { IInitiativeRepository } from "../../../../domain/initiatives/IInitiativeRepository";
 import { ICongressInitiativesRepository } from "../../../../domain/initiatives/ICongressInitiativesRepository";
 
 export class InitiativesController {
     private readonly ingestByDateRangeUseCase: IngestInitiativesByDateRangeUseCase;
 
-    constructor(congressRepository: ICongressInitiativesRepository, repository: IInitiativeRepository) {
-        this.ingestByDateRangeUseCase = new IngestInitiativesByDateRangeUseCase(congressRepository, repository);
+    constructor(
+        congressRepository: ICongressInitiativesRepository,
+        initiativeRepository: IInitiativeRepository
+    ) {
+        this.ingestByDateRangeUseCase = new IngestInitiativesByDateRangeUseCase(
+            congressRepository,
+            initiativeRepository
+        );
     }
 
-    async ingestByDateRange(dto: IngestInitiativesByDateRangeDto): Promise<IngestInitiativesByDateRangeResponseDto> {
+    async ingestByDateRange(dto: IngestInitiativesByDateRangeDto): Promise<void> {
         return this.ingestByDateRangeUseCase.execute(dto);
     }
 }
